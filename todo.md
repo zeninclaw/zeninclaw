@@ -84,3 +84,4 @@
 - [x] Redesign logo with dark red and black colors matching web theme
 - [x] Update logo background to match web color scheme (dark background)
 - [x] Ensure logo integrates seamlessly with dark theme
+- [x] Remove background box from logo (make transparent)
