@@ -69,3 +69,79 @@ export const emailSubscriptions = mysqlTable("email_subscriptions", {
 
 export type EmailSubscription = typeof emailSubscriptions.$inferSelect;
 export type InsertEmailSubscription = typeof emailSubscriptions.$inferInsert;
+
+// Crypto price tracking table
+export const cryptoPrices = mysqlTable("crypto_prices", {
+  id: int("id").autoincrement().primaryKey(),
+  symbol: varchar("symbol", { length: 50 }).notNull(),
+  name: varchar("name", { length: 255 }).notNull(),
+  price: text("price").notNull(),
+  priceUsd: text("price_usd").notNull(),
+  priceChange24h: text("price_change_24h"),
+  marketCap: text("market_cap"),
+  volume24h: text("volume_24h"),
+  timestamp: timestamp("timestamp").defaultNow().notNull(),
+});
+
+export type CryptoPrice = typeof cryptoPrices.$inferSelect;
+export type InsertCryptoPrice = typeof cryptoPrices.$inferInsert;
+
+// Sentiment analysis table
+export const sentimentAnalysis = mysqlTable("sentiment_analysis", {
+  id: int("id").autoincrement().primaryKey(),
+  symbol: varchar("symbol", { length: 50 }).notNull(),
+  sentiment: varchar("sentiment", { length: 50 }).notNull(),
+  score: text("score").notNull(),
+  source: varchar("source", { length: 100 }).notNull(),
+  analysis: text("analysis"),
+  timestamp: timestamp("timestamp").defaultNow().notNull(),
+});
+
+export type SentimentAnalysis = typeof sentimentAnalysis.$inferSelect;
+export type InsertSentimentAnalysis = typeof sentimentAnalysis.$inferInsert;
+
+// Price alerts table
+export const priceAlerts = mysqlTable("price_alerts", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("user_id").notNull(),
+  symbol: varchar("symbol", { length: 50 }).notNull(),
+  targetPrice: text("target_price").notNull(),
+  condition: varchar("condition", { length: 50 }).notNull(),
+  active: int("active").default(1).notNull(),
+  triggered: int("triggered").default(0).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type PriceAlert = typeof priceAlerts.$inferSelect;
+export type InsertPriceAlert = typeof priceAlerts.$inferInsert;
+
+// Agent tasks/jobs table
+export const agentTasks = mysqlTable("agent_tasks", {
+  id: int("id").autoincrement().primaryKey(),
+  taskType: varchar("task_type", { length: 100 }).notNull(),
+  symbol: varchar("symbol", { length: 50 }),
+  status: varchar("status", { length: 50 }).notNull(),
+  result: text("result"),
+  error: text("error"),
+  nextRun: timestamp("next_run"),
+  lastRun: timestamp("last_run"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type AgentTask = typeof agentTasks.$inferSelect;
+export type InsertAgentTask = typeof agentTasks.$inferInsert;
+
+// Market insights table
+export const marketInsights = mysqlTable("market_insights", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 255 }).notNull(),
+  content: text("content").notNull(),
+  symbols: varchar("symbols", { length: 500 }),
+  insightType: varchar("insight_type", { length: 100 }).notNull(),
+  confidence: text("confidence"),
+  published: int("published").default(0).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export type MarketInsight = typeof marketInsights.$inferSelect;
+export type InsertMarketInsight = typeof marketInsights.$inferInsert;

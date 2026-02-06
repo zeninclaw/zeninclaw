@@ -9,6 +9,7 @@ import Documentation from "./pages/Documentation";
 import Blog from "./pages/Blog";
 import Showcase from "./pages/Showcase";
 import Integrations from "./pages/Integrations";
+import AgentDashboard from "./pages/AgentDashboard";
 
 function Router() {
   return (
@@ -19,6 +20,7 @@ function Router() {
       <Route path={"/blog/:slug"} component={Blog} />
       <Route path={"/showcase"} component={Showcase} />
       <Route path={"/integrations"} component={Integrations} />
+      <Route path={"/dashboard"} component={AgentDashboard} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

@@ -43,8 +43,7 @@ export default function Home() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/">
             <a className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-              <img src="/zeninclaw-logo.png" alt="Zeninclaw" className="h-10 w-10" />
-              <span className="font-bold text-xl gradient-text">Zeninclaw</span>
+              <img src="/zeninclaw-logo-icon.png" alt="Zeninclaw" className="h-10 w-10" />
             </a>
           </Link>
           <div className="hidden md:flex items-center gap-8">
@@ -59,6 +58,9 @@ export default function Home() {
             </Link>
             <Link href="/integrations">
               <a className="hover:text-accent transition-colors">Integrations</a>
+            </Link>
+            <Link href="/dashboard">
+              <a className="hover:text-accent transition-colors">Dashboard</a>
             </Link>
             <a
               href="https://x.com/zeninclaw"
