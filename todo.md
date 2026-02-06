@@ -101,3 +101,5 @@
 - [x] Post Twitter verification tweet with code: wave-9YJC
 - [x] Complete agent claim verification on Moltbook
 - [x] Verify agent is fully activated and online (Profile: https://moltbook.com/u/Zeninclaw)
+- [x] Create profile picture/logo for X (Twitter)
+- [x] Create banner image for X (Twitter)
