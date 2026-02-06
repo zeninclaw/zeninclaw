@@ -1,6 +1,6 @@
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { InsertUser, users, BlogPost, InsertBlogPost, InsertTestimonial, blogPosts, testimonials, emailSubscriptions } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +89,53 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Blog post queries
+export async function getBlogPosts(limit?: number) {
+  const db = await getDb();
+  if (!db) return [];
+  const query = db.select().from(blogPosts).where(eq(blogPosts.published, 1)).orderBy(desc(blogPosts.createdAt));
+  if (limit) query.limit(limit);
+  return query;
+}
+
+export async function getBlogPostBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(blogPosts).where(eq(blogPosts.slug, slug)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createBlogPost(post: InsertBlogPost) {
+  const db = await getDb();
+  if (!db) throw new Error('Database not available');
+  await db.insert(blogPosts).values(post);
+}
+
+// Testimonial queries
+export async function getApprovedTestimonials() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(testimonials).where(eq(testimonials.approved, 1)).orderBy(desc(testimonials.createdAt));
+}
+
+export async function createTestimonial(testimonial: InsertTestimonial) {
+  const db = await getDb();
+  if (!db) throw new Error('Database not available');
+  await db.insert(testimonials).values(testimonial);
+}
+
+// Email subscription queries
+export async function subscribeEmail(email: string) {
+  const db = await getDb();
+  if (!db) throw new Error('Database not available');
+  try {
+    await db.insert(emailSubscriptions).values({ email, subscribed: 1 }).onDuplicateKeyUpdate({
+      set: { subscribed: 1, updatedAt: new Date() },
+    });
+  } catch (error) {
+    console.error('[Database] Failed to subscribe email:', error);
+    throw error;
+  }
+}
+
+

@@ -2,9 +2,10 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
+import { z } from "zod";
+import { getBlogPosts, getBlogPostBySlug, getApprovedTestimonials, subscribeEmail } from "./db";
 
 export const appRouter = router({
-    // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
   system: systemRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
@@ -17,12 +18,36 @@ export const appRouter = router({
     }),
   }),
 
-  // TODO: add feature routers here, e.g.
-  // todo: router({
-  //   list: protectedProcedure.query(({ ctx }) =>
-  //     db.getUserTodos(ctx.user.id)
-  //   ),
-  // }),
+  blog: router({
+    list: publicProcedure.query(async () => {
+      return getBlogPosts();
+    }),
+    getBySlug: publicProcedure
+      .input(z.object({ slug: z.string() }))
+      .query(async ({ input }) => {
+        return getBlogPostBySlug(input.slug);
+      }),
+  }),
+
+  testimonials: router({
+    list: publicProcedure.query(async () => {
+      return getApprovedTestimonials();
+    }),
+  }),
+
+  email: router({
+    subscribe: publicProcedure
+      .input(z.object({ email: z.string().email() }))
+      .mutation(async ({ input }) => {
+        try {
+          await subscribeEmail(input.email);
+          return { success: true, message: "Successfully subscribed!" };
+        } catch (error) {
+          console.error("Email subscription error:", error);
+          return { success: false, message: "Failed to subscribe. Please try again." };
+        }
+      }),
+  }),
 });
 
 export type AppRouter = typeof appRouter;
