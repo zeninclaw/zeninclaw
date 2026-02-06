@@ -85,3 +85,13 @@
 - [x] Update logo background to match web color scheme (dark background)
 - [x] Ensure logo integrates seamlessly with dark theme
 - [x] Remove background box from logo (make transparent)
+
+
+## Moltbook Integration
+
+- [x] Create comprehensive skill.md documentation
+- [x] Add agent metadata and capabilities configuration (moltbook.config.json)
+- [x] Create Moltbook profile setup guide
+- [x] Add agent discovery and registration endpoints
+- [x] Implement agent communication protocol
+- [x] Create example interactions and use cases
