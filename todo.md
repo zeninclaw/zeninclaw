@@ -95,3 +95,6 @@
 - [x] Add agent discovery and registration endpoints
 - [x] Implement agent communication protocol
 - [x] Create example interactions and use cases
+- [x] Register Zeninclaw agent on Moltbook (Agent ID: 687068bc-2cd5-46c9-aa47-13fbda1228ea)
+- [x] Generate API key and claim URL
+- [x] Save credentials and setup instructions (MOLTBOOK_CREDENTIALS.md)
