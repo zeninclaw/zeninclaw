@@ -53,6 +53,7 @@
 - [x] Test email subscription functionality
 - [x] Verify blog functionality
 - [x] Run vitest unit tests (7 tests passed)
+- [x] Fix nested anchor tag error in Showcase page
 
 ## Deployment & Delivery
 

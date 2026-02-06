@@ -224,13 +224,11 @@ export default function Showcase() {
               Join the crypto community and start using Zeninclaw for intelligent market insights and real-time updates.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/documentation">
-                <a>
-                  <Button className="btn-primary w-full sm:w-auto">
-                    Get Started
-                  </Button>
-                </a>
-              </Link>
+              <a href="/documentation">
+                <Button className="btn-primary w-full sm:w-auto">
+                  Get Started
+                </Button>
+              </a>
               <a
                 href="https://t.me/Zeninclaw_EN"
                 target="_blank"
