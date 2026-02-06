@@ -43,7 +43,7 @@ export default function Home() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link href="/">
             <a className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-              <img src="/zeninclaw-logo-icon.png" alt="Zeninclaw" className="h-10 w-10" />
+              <img src="/zeninclaw-logo-icon.png" alt="Zeninclaw" className="h-10 w-10 bg-card p-1 rounded" />
             </a>
           </Link>
           <div className="hidden md:flex items-center gap-8">
@@ -87,11 +87,13 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center animate-slide-up">
             <div className="mb-8 flex justify-center">
-              <img
-                src="/zeninclaw-logo.png"
-                alt="Zeninclaw Logo"
-                className="h-24 w-24 md:h-32 md:w-32"
-              />
+              <div className="p-4 bg-card rounded-lg border border-border">
+                <img
+                  src="/zeninclaw-logo-icon.png"
+                  alt="Zeninclaw Logo"
+                  className="h-24 w-24 md:h-32 md:w-32"
+                />
+              </div>
             </div>
             <h1 className="text-5xl md:text-7xl font-bold mb-6 gradient-text">
               Zeninclaw
